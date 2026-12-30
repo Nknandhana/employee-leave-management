@@ -1,0 +1,107 @@
+
+<div class="container">
+
+  <h2>Admin Leave Management</h2>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <h3>Create Leave Type</h3>
+
+  <form (ngSubmit)="createLeaveType()">
+
+    <label>Leave Type Name</label>
+    <input
+      type="text"
+      name="leaveName"
+      [(ngModel)]="leaveName"
+      required>
+
+    <label>Description</label>
+    <textarea
+      name="description"
+      [(ngModel)]="description">
+    </textarea>
+
+    <button type="submit">Create Leave Type</button>
+
+  </form>
+
+  <hr>
+
+  <h3>Assign Employee Leave Entitlement</h3>
+
+  <form (ngSubmit)="createEntitlement()">
+
+    <label>Employee</label>
+
+    <select name="employee" [(ngModel)]="employee" required>
+      <option value="">Select Employee</option>
+
+      <option *ngFor="let item of employees" [value]="item.id">
+        {{ item.username }}
+      </option>
+    </select>
+
+    <label>Leave Type</label>
+
+    <select name="leaveType" [(ngModel)]="leaveType" required>
+      <option value="">Select Leave Type</option>
+
+      <option *ngFor="let item of leaveTypes" [value]="item.id">
+        {{ item.name }}
+      </option>
+    </select>
+
+    <label>Year</label>
+    <input
+      type="number"
+      name="year"
+      [(ngModel)]="year"
+      required>
+
+    <label>Total Leave Days</label>
+    <input
+      type="number"
+      name="totalDays"
+      [(ngModel)]="totalDays"
+      min="1"
+      required>
+
+    <button type="submit">Assign Entitlement</button>
+
+  </form>
+
+  <hr>
+
+  <h3>Employee Leave Entitlements</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Year</th>
+        <th>Total Days</th>
+        <th>Used Days</th>
+        <th>Available Days</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of entitlements">
+        <td>{{ item.employee_name }}</td>
+        <td>{{ item.leave_type_name }}</td>
+        <td>{{ item.year }}</td>
+        <td>{{ item.total_days }}</td>
+        <td>{{ item.used_days }}</td>
+        <td>{{ item.available_days }}</td>
+      </tr>
+
+      <tr *ngIf="entitlements.length === 0">
+        <td colspan="6">No entitlements found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

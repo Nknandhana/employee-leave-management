@@ -1,0 +1,67 @@
+
+<div class="container">
+
+  <h2>Apply for Leave</h2>
+
+  <form (ngSubmit)="submitLeave()">
+
+    <label>Leave Type</label>
+
+    <select [(ngModel)]="leaveType" name="leaveType" required>
+      <option value="">Select Leave Type</option>
+
+      <option *ngFor="let type of leaveTypes"
+              [value]="type.id">
+        {{ type.name }}
+      </option>
+    </select>
+
+    <label>Start Date</label>
+
+    <input
+      type="date"
+      name="startDate"
+      [(ngModel)]="startDate"
+      [min]="today"
+      (change)="calculateWorkingDays()"
+      required
+    >
+
+    <label>End Date</label>
+
+    <input
+      type="date"
+      name="endDate"
+      [(ngModel)]="endDate"
+      [min]="startDate || today"
+      (change)="calculateWorkingDays()"
+      required
+    >
+
+    <label>Reason</label>
+
+    <textarea
+      name="reason"
+      [(ngModel)]="reason"
+      placeholder="Enter your reason"
+      required>
+    </textarea>
+
+    <div class="working-days">
+      <strong>Calculated Working Days:</strong>
+      {{ workingDays }}
+    </div>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <button type="submit">Submit Leave Request</button>
+
+  </form>
+
+</div>

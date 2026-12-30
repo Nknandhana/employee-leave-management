@@ -1,0 +1,39 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h2>Employee Leave Management</h2>
+
+    <p>Login to your account</p>
+
+    <form (ngSubmit)="login()">
+
+      <label>Username</label>
+
+      <input
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        required
+      >
+
+      <label>Password</label>
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+      >
+
+      <p class="error">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

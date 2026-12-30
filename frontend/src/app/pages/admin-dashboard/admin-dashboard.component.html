@@ -1,0 +1,133 @@
+
+<div class="container">
+
+  <h2>Admin Dashboard</h2>
+  <p>Manage Employee Leave Requests</p>
+
+  <p class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Total Requests</h3>
+      <h2>{{ counts.total }}</h2>
+    </div>
+
+    <div class="card pending-card">
+      <h3>Pending</h3>
+      <h2>{{ counts.pending }}</h2>
+    </div>
+
+    <div class="card approved-card">
+      <h3>Approved</h3>
+      <h2>{{ counts.approved }}</h2>
+    </div>
+
+    <div class="card rejected-card">
+      <h3>Rejected</h3>
+      <h2>{{ counts.rejected }}</h2>
+    </div>
+
+  </div>
+
+<h3>Search and Filter Requests</h3>
+
+<div class="filters">
+
+  <input
+    type="text"
+    placeholder="Search Employee"
+    [(ngModel)]="searchEmployee"
+  >
+
+  <select [(ngModel)]="selectedLeaveType">
+    <option value="">All Leave Types</option>
+
+    <option
+      *ngFor="let type of leaveTypes"
+      [value]="type.id">
+      {{ type.name }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="selectedStatus">
+    <option value="">All Status</option>
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+    <option value="Rejected">Rejected</option>
+    <option value="Cancelled">Cancelled</option>
+  </select>
+
+  <button (click)="searchRequests()">Search</button>
+
+  <button (click)="clearFilters()">Clear</button>
+
+</div>
+
+
+  <h3>All Employee Leave Requests</h3>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Working Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let request of requests">
+
+        <td>{{ request.employee_name }}</td>
+        <td>{{ request.leave_type_name }}</td>
+        <td>{{ request.start_date }}</td>
+        <td>{{ request.end_date }}</td>
+        <td>{{ request.working_days }}</td>
+        <td>{{ request.reason }}</td>
+        <td>{{ request.status }}</td>
+
+        <td>
+          <div *ngIf="request.status === 'Pending'">
+            <button
+              class="approve"
+              (click)="approveLeave(request.id)">
+              Approve
+            </button>
+
+            <button
+              class="reject"
+              (click)="rejectLeave(request.id)">
+              Reject
+            </button>
+          </div>
+
+          <span *ngIf="request.status !== 'Pending'">
+            -
+          </span>
+        </td>
+
+      </tr>
+
+      <tr *ngIf="requests.length === 0">
+        <td colspan="8">No leave requests found.</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

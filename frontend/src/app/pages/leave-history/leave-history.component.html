@@ -1,0 +1,70 @@
+
+<div class="container">
+
+  <h2>My Leave History</h2>
+
+  <p class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Leave Type</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Working Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let request of requests">
+
+        <td>{{ request.leave_type_name }}</td>
+
+        <td>{{ request.start_date }}</td>
+
+        <td>{{ request.end_date }}</td>
+
+        <td>{{ request.working_days }}</td>
+
+        <td>{{ request.reason }}</td>
+
+        <td>
+          <span [class]="request.status.toLowerCase()">
+            {{ request.status }}
+          </span>
+        </td>
+
+        <td>
+          <button
+            *ngIf="canCancel(request)"
+            (click)="cancelLeave(request.id)">
+            Cancel
+          </button>
+
+          <span *ngIf="!canCancel(request)">
+            -
+          </span>
+        </td>
+
+      </tr>
+
+      <tr *ngIf="requests.length === 0">
+        <td colspan="7">No leave requests found.</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
